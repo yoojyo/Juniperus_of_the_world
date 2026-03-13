@@ -26,16 +26,14 @@ for i in sorted(os.listdir(inroot)):
             sequences = str(seq_record.seq)
             missing = sequences.count("-")
             n = length - missing 
-            if n < 300:
+            if missing > length/2:
+                pass
+            elif n < 300:
                 pass
             else:
                 a += 1
                 lst.append(seq_record)
-        if a >= nsp:
+        if a == nsp:
             outname = i.split(".")[0] + ".filtered.fas"
             outname =  os.path.join(outroot, outname)
             SeqIO.write(lst, outname, "fasta")
-
-        
-
-    
